@@ -1,0 +1,38 @@
+{
+  "encoding_detected": "latin1",
+  "raw_rows": 180519,
+  "raw_columns": 40,
+  "nulls_before": {
+    "Customer Lname": 8,
+    "Customer Zipcode": 3
+  },
+  "exact_duplicates_removed": 0,
+  "string_whitespace_normalizations": 24640,
+  "invalid_numeric_rows_dropped": 0,
+  "non_positive_sales_rows_removed": 0,
+  "financial_reconciliation": {
+    "max_abs_diff_benefit_vs_order_profit": 0.0,
+    "max_abs_diff_order_total_vs_sales_per_customer": 0.0,
+    "max_abs_diff_product_price": 0.0,
+    "max_abs_diff_customer_id": 0,
+    "max_abs_diff_sales_vs_price_x_qty": 0.0,
+    "max_abs_diff_net_vs_gross_minus_discount": 0.01
+  },
+  "record_flags": {
+    "cleaned_rows": 180519,
+    "cleaned_columns": 55,
+    "zero_discount_orders": 10028,
+    "discounted_orders": 170491,
+    "loss_making_orders": 33784,
+    "zero_profit_orders": 1177,
+    "canceled_or_fraud_orders": 7754,
+    "late_delivery_orders": 98977
+  },
+  "nulls_after": {},
+  "currency_totals_usd": {
+    "gross_sales": 36784734.31,
+    "net_sales": 33054402.04,
+    "total_discount": 3730378.4,
+    "total_profit": 3966902.97
+  }
+}

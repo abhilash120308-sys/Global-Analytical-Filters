@@ -1,0 +1,20 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Redundant / generated large CSV artifacts (recreated automatically from APL_Logistics.csv)
+data/raw_apl_logistics.csv
+data/cleaned_apl_logistics.csv
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit secrets
+.streamlit/secrets.toml
