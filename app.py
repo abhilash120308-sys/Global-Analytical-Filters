@@ -52,6 +52,41 @@ st.markdown(
         background-color: #F1F5F9;
         border-right: 1px solid {BORDER};
     }}
+    div[data-testid="stSidebarHeader"] {{
+        padding-top: 0.75rem;
+        padding-bottom: 0.2rem;
+        height: auto;
+    }}
+    div[data-testid="stSidebarUserContent"] {{
+        padding-top: 0.15rem;
+    }}
+    .sidebar-brand {{
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.25rem 0.1rem 0.85rem 0.1rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid {BORDER};
+    }}
+    .sidebar-brand-text {{
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+    }}
+    .sidebar-brand-title {{
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0F172A;
+        letter-spacing: -0.01em;
+    }}
+    .sidebar-brand-sub {{
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: #64748B;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 0.15rem;
+    }}
     section[data-testid="stSidebar"] div[data-testid="stExpander"] {{
         background-color: {BG_CARD};
         border-radius: 8px;
@@ -292,6 +327,28 @@ def main() -> None:
     # Neat, Compact Sidebar with Collapsible Expanders + Single Reset Button
     # -----------------------------------------------------------------------
     with st.sidebar:
+        st.markdown(
+            """<div class="sidebar-brand">
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="APL Logistics Logo" style="flex-shrink:0;">
+<defs>
+<linearGradient id="aplBrandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#0D9488"/>
+<stop offset="100%" stop-color="#0284C7"/>
+</linearGradient>
+</defs>
+<rect width="36" height="36" rx="9" fill="url(#aplBrandGrad)"/>
+<path d="M18 7.5L26.5 12.2V21.8L18 26.5L9.5 21.8V12.2L18 7.5Z" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M9.5 12.2L18 16.9L26.5 12.2M18 16.9V26.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" opacity="0.75"/>
+<path d="M12.5 22.5L16.5 18.8L19.5 20.8L24.5 15.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.2 15.2H24.5V18.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="sidebar-brand-text">
+<span class="sidebar-brand-title">APL Logistics</span>
+<span class="sidebar-brand-sub">Profitability Studio</span>
+</div>
+</div>""",
+            unsafe_allow_html=True,
+        )
         st.markdown("### Filters")
         st.button(
             "Reset Filters",
