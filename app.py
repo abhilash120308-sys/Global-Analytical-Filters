@@ -49,8 +49,13 @@ st.markdown(
         color: {SLATE};
     }}
     section[data-testid="stSidebar"] {{
-        background-color: {BG_CARD};
+        background-color: #F1F5F9;
         border-right: 1px solid {BORDER};
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stExpander"] {{
+        background-color: {BG_CARD};
+        border-radius: 8px;
+        border: 1px solid {BORDER};
     }}
     .main .block-container {{
         padding-top: 1.5rem;
@@ -58,8 +63,9 @@ st.markdown(
         max-width: 1380px;
     }}
     .page-header {{
-        background-color: {BG_CARD};
+        background: linear-gradient(135deg, #F0F9FF 0%, #F0FDFA 100%);
         border: 1px solid {BORDER};
+        border-left: 4px solid {TEAL};
         border-radius: 12px;
         padding: 1.25rem 1.5rem;
         margin-bottom: 1.25rem;
@@ -79,34 +85,36 @@ st.markdown(
     .kpi-card {{
         background-color: {BG_CARD};
         border: 1px solid {BORDER};
+        border-top: 3px solid {SLATE};
         border-radius: 10px;
-        padding: 0.95rem 1.05rem;
-        min-height: 112px;
+        padding: 0.9rem 1rem;
+        height: 132px;
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
     }}
     .kpi-label {{
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: {SLATE_MUTED};
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.2rem;
     }}
     .kpi-value {{
-        font-size: 1.48rem;
+        font-size: 1.46rem;
         font-weight: 700;
         color: {SLATE};
-        line-height: 1.2;
-        margin-bottom: 0.3rem;
+        line-height: 1.15;
+        margin-bottom: 0.25rem;
     }}
     .kpi-value.teal {{ color: {TEAL}; }}
     .kpi-value.coral {{ color: {CORAL}; }}
     .kpi-sub {{
-        font-size: 0.78rem;
+        font-size: 0.77rem;
         color: {SLATE_MUTED};
-        line-height: 1.3;
+        line-height: 1.32;
     }}
     .chart-card {{
         background-color: {BG_CARD};
@@ -116,7 +124,7 @@ st.markdown(
         margin-bottom: 0.6rem;
     }}
     .takeaway-box {{
-        background-color: {BG_CARD};
+        background-color: #F8FAFC;
         border: 1px solid {BORDER};
         border-left: 3px solid {TEAL};
         border-radius: 8px;
@@ -160,11 +168,19 @@ def fmt_currency(val: float) -> str:
     return f"{sign}${av:,.2f}"
 
 
-def render_kpi_card(col, label: str, value: str, subtitle: str, tone: str = "slate") -> None:
+def render_kpi_card(
+    col,
+    label: str,
+    value: str,
+    subtitle: str,
+    tone: str = "slate",
+    bg_color: str = BG_CARD,
+    accent_color: str = SLATE,
+) -> None:
     tone_cls = f" {tone}" if tone in ("teal", "coral") else ""
     col.markdown(
         f"""
-        <div class="kpi-card">
+        <div class="kpi-card" style="background-color: {bg_color}; border-top: 3px solid {accent_color};">
             <div class="kpi-label">{html.escape(label)}</div>
             <div class="kpi-value{tone_cls}">{html.escape(value)}</div>
             <div class="kpi-sub">{html.escape(subtitle)}</div>
@@ -181,21 +197,28 @@ def render_takeaway(text: str) -> None:
     )
 
 
-def style_chart(fig: go.Figure, title: str, height: int = 360) -> go.Figure:
+def style_chart(fig: go.Figure, title: str, height: int = 380) -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(size=15, color=SLATE, family="Inter, Segoe UI, sans-serif"), x=0.0),
+        title=dict(
+            text=title,
+            font=dict(size=15, color=SLATE, family="Inter, Segoe UI, sans-serif"),
+            x=0.0,
+            y=0.97,
+            xanchor="left",
+            yanchor="top",
+        ),
         height=height,
         template="plotly_white",
         paper_bgcolor=BG_CARD,
         plot_bgcolor=BG_CARD,
-        margin=dict(l=16, r=16, t=52, b=24),
+        margin=dict(l=16, r=16, t=82, b=24),
         font=dict(family="Inter, Segoe UI, sans-serif", size=12, color=SLATE),
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
-            xanchor="right",
-            x=1.0,
+            xanchor="left",
+            x=0.0,
             font=dict(size=11, color=SLATE_MUTED),
         ),
         hoverlabel=dict(bgcolor=BG_CARD, bordercolor=BORDER, font=dict(color=SLATE, size=12)),
@@ -375,6 +398,8 @@ def main() -> None:
         fmt_currency(kpis["total_net_revenue"]),
         f"Collected after {fmt_currency(kpis['total_discount'])} in discounts.",
         tone="slate",
+        bg_color="#F0F9FF",
+        accent_color="#0284C7",
     )
     render_kpi_card(
         c2,
@@ -382,6 +407,8 @@ def main() -> None:
         fmt_currency(kpis["total_profit"]),
         f"Net earnings across {kpis['total_orders']:,} orders.",
         tone="teal" if kpis["total_profit"] >= 0 else "coral",
+        bg_color="#ECFDF5",
+        accent_color="#059669",
     )
     render_kpi_card(
         c3,
@@ -389,6 +416,8 @@ def main() -> None:
         f"{kpis['profit_margin_net_pct']:.2f}%",
         f"Cents kept per net dollar ({kpis['profit_margin_gross_pct']:.2f}% pre-discount).",
         tone="teal" if kpis["profit_margin_net_pct"] >= 10 else "slate",
+        bg_color="#F0FDFA",
+        accent_color="#0D9488",
     )
     render_kpi_card(
         c4,
@@ -396,6 +425,8 @@ def main() -> None:
         f"${kpis['customer_value_index']:,.2f}",
         f"Average profit earned across {kpis['unique_customers']:,} customers.",
         tone="slate",
+        bg_color="#EEF2FF",
+        accent_color="#4F46E5",
     )
     render_kpi_card(
         c5,
@@ -403,6 +434,8 @@ def main() -> None:
         f"{kpis['avg_category_margin_pct']:.2f}%",
         f"Average net margin across {fdf['Category Name'].nunique()} categories.",
         tone="slate",
+        bg_color="#F8FAFC",
+        accent_color="#475569",
     )
     render_kpi_card(
         c6,
@@ -410,6 +443,8 @@ def main() -> None:
         f"-{kpis['discount_impact_ratio_pct']:.2f} pp",
         "Margin drop vs. orders sold at 0% discount.",
         tone="coral" if kpis["discount_impact_ratio_pct"] > 0 else "teal",
+        bg_color="#FFF1F2",
+        accent_color="#E11D48",
     )
 
     st.markdown('<div class="section-spacer"></div>', unsafe_allow_html=True)
@@ -1063,6 +1098,8 @@ def main() -> None:
                 "Projected Revenue",
                 fmt_currency(sim["projected_net_sales"]),
                 f"{fmt_currency(sim['projected_net_sales'] - sim['baseline_net_sales'])} vs. actual",
+                bg_color="#F0F9FF",
+                accent_color="#0284C7",
             )
             render_kpi_card(
                 m2,
@@ -1070,6 +1107,8 @@ def main() -> None:
                 fmt_currency(sim["projected_profit"]),
                 f"{fmt_currency(sim['profit_delta'])} change",
                 tone="teal" if sim["profit_delta"] >= 0 else "coral",
+                bg_color="#ECFDF5" if sim["profit_delta"] >= 0 else "#FFF1F2",
+                accent_color="#059669" if sim["profit_delta"] >= 0 else "#E11D48",
             )
             render_kpi_card(
                 m3,
@@ -1077,12 +1116,16 @@ def main() -> None:
                 f"{sim['projected_margin_pct']:.2f}%",
                 f"{sim['margin_delta_bps']:+.0f} bps vs. actual",
                 tone="teal" if sim["margin_delta_bps"] >= 0 else "coral",
+                bg_color="#F0FDFA" if sim["margin_delta_bps"] >= 0 else "#FFF1F2",
+                accent_color="#0D9488" if sim["margin_delta_bps"] >= 0 else "#E11D48",
             )
             render_kpi_card(
                 m4,
                 "Discount Savings",
                 fmt_currency(sim["discount_savings"]),
                 f"New spend: {fmt_currency(sim['projected_discount'])}",
+                bg_color="#F8FAFC",
+                accent_color="#475569",
             )
 
             fig_sim = go.Figure()
